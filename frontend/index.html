@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>База знаний ИТ-отдела</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/static/script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Левая панель со списком статей -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <input type="text" id="searchBox" placeholder="Поиск по заголовкам...">
+                <button id="addArticleBtn">Добавить статью</button>
+            </div>
+            <ul id="articlesList"></ul>
+        </aside>
+
+        <!-- Центральная область просмотра/редактирования -->
+        <main class="content" id="contentArea">
+            <div class="welcome">
+                <h2>Добро пожаловать в базу знаний</h2>
+                <p>Выберите статью из списка или задайте вопрос чат-боту внизу.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Нижняя панель чата -->
+    <footer class="chat-panel">
+        <div class="chat-history" id="chatHistory"></div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Введите ваш вопрос...">
+            <button id="sendQuestionBtn">Отправить</button>
+        </div>
+    </footer>
+</body>
+</html>

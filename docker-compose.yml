@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis/redis-stack-server:7.2.0-v13
+    container_name: redis-km
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    environment:
+      - REDIS_ARGS=--maxmemory 512mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fastapi-km
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/models:ro               # монтируем папку с моделью .gguf
+      - ./frontend:/frontend:ro
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - LLM_MODEL_PATH=/models/qwen2.5-7b-instruct-q4_k_m.gguf   # имя файла модели
+      - FRONTEND_PATH=/frontend
+    depends_on:
+      redis:
+        condition: service_healthy
+    # Дополнительно можно смонтировать код для разработки (необязательно):
+    # volumes:
+    #   - ./backend/app:/app/app
+    # command: uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+volumes:
+  redis_data:
